@@ -46,8 +46,10 @@ Un outil web gratuit qui repère les informations identifiantes d'un document (c
 
 ## 🔒 Confidentialité
 
-Le contenu de vos documents **ne quitte jamais votre appareil**. Aucune collecte, aucun cookie de suivi, aucun compte.
-Voir [`confidentialite.html`](confidentialite.html). C'est vérifiable : le code est ouvert et l'onglet « réseau » du
+Le contenu de vos documents **ne quitte jamais votre appareil**. Aucun cookie, aucun compte, rien n'est stocké dans le navigateur.
+Seul un **compteur d'utilisation anonyme** (`/api/m`) reçoit des totaux : ouverture de la page, type de document traité
+(PDF, scan, Word, image, texte), téléchargement ou copie, provenance du lien. Jamais de contenu, de nom de fichier, de valeur
+détectée, d'adresse IP conservée ni d'identifiant (code : `functions/`, test : `tests/compteur.mjs`). Voir [`confidentialite.html`](confidentialite.html). C'est vérifiable : le code est ouvert et l'onglet « réseau » du
 navigateur ne montre aucune transmission de contenu.
 
 > ⚠️ **Outil d'aide, pas de garantie.** Aucune détection automatique n'est exhaustive ; la pseudonymisation n'est pas
@@ -73,6 +75,7 @@ ce qu'un fichier ouvert en `file://` ne permet pas.
 ```bash
 cd tests && node chaine.mjs fiche-reelle.pdf pseudo
 cd tests && node regles.mjs                      # règles : couverture, faux positifs, cas unitaires
+cd tests && node compteur.mjs                    # compteur anonyme : liste blanche, origines, stats (fausse base D1)
 ```
 
 Pour un Word : `cd tests && node chaine-docx.mjs fiche-word.docx pseudo` (module `js/anon-docx.js`, une cinquantaine d'assertions, relecture par LibreOffice si présent). L'aperçu (`js/apercu-docx.js`) a besoin d'un navigateur : voir `tests/README.md`, « Word : l'aperçu ».
@@ -90,7 +93,9 @@ plusieurs échouent en silence, et chacun a été constaté sur un document rée
 
 ## ☁️ Déploiement
 
-Site **statique** → hébergeable sur Cloudflare Pages, Netlify, GitHub Pages, etc.
+Site **statique** → hébergeable sur Cloudflare Pages, Netlify, GitHub Pages, etc. Seul le compteur d'utilisation
+anonyme (`functions/`, `wrangler.toml`) demande Cloudflare Pages et une base D1 : sans lui, le site marche tel quel (la
+mesure échoue en silence). Voir [`DEPLOY.md`](DEPLOY.md).
 Pensez à exécuter `fetch-assets.sh` à l'étape de build (les binaires ne sont pas dans le dépôt), et à fournir
 `vendor/fonts/ibrand.otf` si vous disposez de la licence.
 
