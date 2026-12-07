@@ -10,7 +10,7 @@ Lis ce fichier avant de modifier le code. Il est public : n'y mets jamais de don
 
 ## Règles d'architecture à ne pas contourner
 
-1. Rien ne quitte le navigateur : aucun document, aucun texte, aucune valeur détectée n'est envoyé à un serveur. N'ajoute aucun `fetch` vers l'extérieur, aucune ressource tierce au runtime, aucun outil de mesure.
+1. Rien ne quitte le navigateur : aucun document, aucun texte, aucune valeur détectée n'est envoyé à un serveur. N'ajoute aucun `fetch` vers l'extérieur, aucune ressource tierce au runtime, aucun outil de mesure. **Seule exception : le compteur d'utilisation anonyme `/api/m`** (`mesurer()` dans `index.html`, vers le site lui-même). Il ne doit JAMAIS recevoir de contenu, de nom de fichier, de valeur détectée, de nombre de détections, de profil métier ni d'identifiant : seulement l'événement, un format de la liste blanche et la provenance (`?src=`, hôte du référent). Pas de cookie, pas d'IP conservée, rien dans les journaux. Toute nouvelle mesure passe par la liste blanche de `functions/_compteur.js`, par `tests/compteur.mjs` et par la page Confidentialité.
 2. La CSP de `_headers` interdit toute sortie réseau hors du site. `connect-src` doit toujours suivre l'adresse du modèle d'IA locale (`window.ANON_MODEL_BASE` dans `index.html`). Si cette adresse change, mets `_headers` à jour, sinon l'IA locale ne se charge plus.
 3. La vérification avant téléchargement ne se contourne jamais. Elle relit le fichier produit (texte extrait et octets bruts) et bloque le téléchargement. Seule l'acceptation explicite, mention par mention, la lève. Jamais en bloc.
 4. Aucune donnée réelle dans le dépôt (public) : ni dans le code, ni dans les tests, ni dans les messages de commit. Documents de test fictifs uniquement, noms fictifs, domaines « exemple ».
@@ -33,6 +33,10 @@ Lis ce fichier avant de modifier le code. Il est public : n'y mets jamais de don
 | `js/anon-docx.js` | Anonymisation d'un `.docx` par édition du XML (`globalThis.AnonDocx`). |
 | `js/apercu-docx.js` | Aperçu Word : docx-preview dans un Shadow DOM, pages virtuelles, index (`globalThis.ApercuDocx`). |
 | `js/recapitulatif.js` | Récapitulatif `.txt` d'une page, sans aucune valeur. |
+| `functions/_compteur.js` | Compteur anonyme : logique pure (liste blanche, source, mois, JSON de stats). Importée par les Functions et par Node ; pas une route. |
+| `functions/api/m.js` | Pages Function `POST /api/m` : reçoit le compteur (`sendBeacon`), répond toujours 204. |
+| `functions/api/stats.js` | Pages Function `GET /api/stats` : totaux du mois, protégés par le secret `STATS_CLE`. |
+| `wrangler.toml` | Configuration Pages : liaison D1 `DB` (production, et prévisualisation en `env.preview`). Ni variable ni secret. |
 | `_headers` | En-têtes Cloudflare Pages : CSP, cache. |
 | `404.html` | Page « introuvable » avec lien de retour vers l'outil. |
 | `fetch-assets.sh` | Télécharge les gros fichiers exclus du dépôt. |
@@ -58,6 +62,7 @@ node fabrique-docx.mjs                            # régénère fiche-word.docx 
 node chaine-docx.mjs fiche-word.docx pseudo       # Word : ~50 assertions (aussi : redact, contrat-synthetique.docx)
 node chaine.mjs fiche-reelle.pdf pseudo           # PDF : positions, caviardage, vérification (aussi : redact)
 node apercu-docx.cjs http://127.0.0.1:4599        # aperçu Word, avec Playwright, site servi en local
+node compteur.mjs                                 # compteur anonyme : liste blanche, origines, auth des stats, aucune IP (fausse D1)
 ```
 
 - Code de sortie 1 en cas de fuite ou de résultat sous les seuils inscrits en tête de `regles.mjs`. Relève les seuils quand les règles progressent, jamais l'inverse.
@@ -77,6 +82,7 @@ node apercu-docx.cjs http://127.0.0.1:4599        # aperçu Word, avec Playwrigh
 - docx-preview ne coupe les pages que sur les sauts explicites : les pages de l'aperçu sont virtuelles. Garde le Shadow DOM.
 - Ce que l'aperçu Word ne montre pas (commentaires, texte supprimé, champs) passe par les règles (`texteHorsApercu`), mais pas par l'IA locale. Les images d'un Word ne sont pas analysées.
 - Scans et images : un mot mal lu par l'OCR n'est pas masqué, et la vérification ne peut rien prouver sur une image. L'interface doit le dire.
+- Compteur : le site envoie `Referrer-Policy: no-referrer`, donc le serveur ne voit jamais la page d'origine. C'est le navigateur qui joint `src` et l'hôte du référent au message. Pages n'applique pas `_headers` aux réponses des Functions. Le secret `STATS_CLE` ne va jamais dans `wrangler.toml`.
 - Règles : `\b` ne voit que l'ASCII (« Liège »), `\s` franchit les sauts de ligne (utilise `[ \t]`), et chaque expression doit rester linéaire (chronométrage dans `regles.mjs`).
 
 ## Conventions

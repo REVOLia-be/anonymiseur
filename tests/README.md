@@ -43,6 +43,20 @@ relève quand les règles progressent, jamais l'inverse.
 > **public**. Noms courants combinés au hasard, numéros d'exemple, domaines
 > « exemple ».
 
+**Compteur d'utilisation anonyme** (`functions/`)
+
+Logique pure dans `functions/_compteur.js`, importée telle quelle par Node. Fausse base D1
+(`prepare/bind/run/first/all`), aucun réseau, aucun `npm install`, aucun Cloudflare :
+
+```bash
+cd tests
+node compteur.mjs        # liste blanche, origines, source/référent, taille, incrément, auth et mois de /api/stats, aucune IP
+```
+
+Le code de sortie vaut 1 au moindre échec. Ce test garde la promesse de la page Confidentialité : une écriture n'a
+que quatre paramètres (jour, événement, format, source), et le module ne lit que les en-têtes `Origin` et
+`Content-Length`. Ajoute un cas ici avant d'ajouter la moindre nouvelle mesure.
+
 **Word (`.docx`)**
 
 Même principe pour `js/anon-docx.js` : on édite le XML du Word, on ne le
@@ -716,6 +730,36 @@ défaut, néerlandais au choix dans le bandeau du document.
 
 Piège : un hébergeur peut répondre **200 + page HTML** pour un fichier absent ;
 `langueInstallee()` regarde donc aussi le type de contenu avant de charger.
+
+## Compteur : les pièges
+
+### C1. Le serveur ne voit jamais la page d'origine
+
+`_headers` envoie `Referrer-Policy: no-referrer` : l'appel `sendBeacon('/api/m')` part sans `Referer`. La provenance
+(`?src=` et hôte de `document.referrer`) est donc jointe **par le navigateur** dans le corps, et le serveur la
+re-valide (liste blanche, minuscules, `www.` retiré, le site lui-même exclu). Ne jamais envoyer l'adresse complète du
+référent : une adresse peut contenir un nom.
+
+### C2. `sendBeacon` envoie du `text/plain`
+
+Pas d'en-tête `application/json` sans pré-requête CORS : le serveur lit donc le corps comme du texte et le décode lui-même.
+La limite de 300 octets se compte en octets (une lettre accentuée en pèse deux) et s'applique en lisant le flux, pas
+après avoir tout lu.
+
+### C3. Répondre 204 dans tous les cas, ne rien journaliser
+
+Une erreur ne doit rien révéler (liste blanche, base, origine) ni laisser de trace : le `catch` est vide à dessein.
+Un `console.log` d'un en-tête ou du corps recréerait l'adresse IP et le contenu que le compteur promet de ne pas garder.
+
+### C4. L'exemple intégré et les réanalyses ne sont pas des documents
+
+`document` est compté une fois par document chargé et analysé (comme `declarerDocument`), pas à chaque réanalyse. Le
+bouton « Exemple » n'est pas compté. Une relecture OCR dans une autre langue non plus.
+
+### C5. Comparer la clé en temps constant
+
+`clesEgales` compare les empreintes SHA-256 (taille fixe) plutôt que les chaînes : ni le contenu ni la longueur de
+`STATS_CLE` ne se devinent au chronomètre. Le code tourne à l'identique sous Node et sous Workers.
 
 ## Licence du moteur
 
