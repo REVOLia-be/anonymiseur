@@ -1,0 +1,20 @@
+# Configuration Cloudflare Pages (https://developers.cloudflare.com/pages/functions/wrangler-configuration/)
+# Elle ne sert qu'au compteur d'utilisation anonyme (functions/api/m.js et stats.js).
+# Aucune variable ni aucun secret ici : la clé STATS_CLE se définit dans le
+# tableau de bord Pages (voir DEPLOY.md).
+
+name = "anonymiseur"
+pages_build_output_dir = "."
+compatibility_date = "2026-11-01"
+
+# Production (et développement local, sauf si l'environnement le remplace)
+[[d1_databases]]
+binding = "DB"
+database_name = "anonymiseur-utilisation"
+database_id = "653473b5-a90d-4f9b-b9a9-5b2393e6bde6"
+
+# Prévisualisations (branches et pull requests) : base séparée
+[[env.preview.d1_databases]]
+binding = "DB"
+database_name = "anonymiseur-utilisation-preview"
+database_id = "cf7c2394-2e95-449d-ae46-e96ec59b8df8"

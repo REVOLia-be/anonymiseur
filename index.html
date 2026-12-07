@@ -187,6 +187,7 @@
        font-size:var(--t-14);font-weight:500;color:var(--encre-2)}
   .trust li{display:inline-flex;align-items:center;gap:8px}
   .trust .ico{width:18px;height:18px;color:var(--vert)}
+  .hero .mesure{margin-top:var(--e-3);font-size:var(--t-14);color:var(--encre-2)}
   @media (max-width:640px){
     .hero .inner{padding:var(--e-6) var(--gouttiere) var(--e-6)}
     .hero .lead{font-size:var(--t-18)}
@@ -706,10 +707,11 @@
       <a class="lien-fleche" href="#comment">Comment ça marche&nbsp;?</a>
     </div>
     <ul class="trust">
-      <li><svg class="ico" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg>Rien n'est envoyé&nbsp;: tout se passe sur votre appareil</li>
+      <li><svg class="ico" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg>Votre document n'est pas envoyé&nbsp;: tout se passe sur votre appareil</li>
       <li><svg class="ico" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg>PDF et Word&nbsp;: mise en page conservée</li>
       <li><svg class="ico" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg>Gratuit et open source</li>
     </ul>
+    <p class="mesure">Nous comptons les utilisations, jamais le contenu de vos documents. <a href="confidentialite.html#mesure">En savoir plus</a></p>
   </div>
 </section>
 
@@ -959,7 +961,7 @@
 
 <section class="section" id="comment" aria-labelledby="titre-comment">
   <h2 class="title" id="titre-comment">Comment ça marche</h2>
-  <p class="subtitle">Trois étapes, sans rien envoyer. Vous gardez la main du début à la fin.</p>
+  <p class="subtitle">Trois étapes, sans envoyer votre document. Vous gardez la main du début à la fin.</p>
   <ol class="steps">
     <li class="step"><p class="n">Étape 1</p><h3>Déposez votre document</h3>
       <p>PDF (même scanné), Word ou image&nbsp;— ou collez simplement du texte. Tout reste sur votre appareil.</p></li>
@@ -974,7 +976,7 @@
   <h2 class="title" id="titre-faq">Questions fréquentes</h2>
   <p class="subtitle">Tout ce qu'il faut savoir avant d'anonymiser votre premier document.</p>
   <div class="faq">
-    <details><summary>Mes documents sont-ils envoyés quelque part&nbsp;?</summary><div class="a">Non. Tout le traitement (lecture, OCR, détection, anonymisation) se fait dans votre navigateur. Le contenu de vos documents ne quitte jamais votre appareil — vérifiable dans l'onglet « réseau » de votre navigateur. Voir la <a href="confidentialite.html">politique de confidentialité</a>.</div></details>
+    <details><summary>Mes documents sont-ils envoyés quelque part&nbsp;?</summary><div class="a">Non. Tout le traitement (lecture, OCR, détection, anonymisation) se fait dans votre navigateur. Le contenu de vos documents ne quitte jamais votre appareil — vérifiable dans l'onglet « réseau » de votre navigateur. Seul un compteur anonyme est envoyé (page ouverte, type de document traité, téléchargement ou copie, provenance du lien) : jamais de contenu, de nom de fichier, de valeur détectée, ni d'identifiant, sans cookie ni adresse IP conservée. Voir la <a href="confidentialite.html">politique de confidentialité</a>.</div></details>
     <details><summary>Est-ce une anonymisation «&nbsp;garantie&nbsp;»&nbsp;?</summary><div class="a">Non, c'est une <b>aide</b>. Aucune détection automatique n'est parfaite, et les identifiants indirects (recoupements de contexte) lui échappent. <b>Relisez toujours</b> le résultat. La pseudonymisation n'est pas une anonymisation au sens du RGPD.</div></details>
     <details><summary>Quels types de documents puis-je traiter&nbsp;?</summary><div class="a">PDF (y compris scannés, grâce à la reconnaissance de texte OCR), Word (.docx), images (JPG, PNG, WebP, GIF, BMP), ou simplement du texte collé. Le <b>PDF</b>, les <b>images</b> et le <b>Word</b> conservent leur mise en page&nbsp;: une image devient un PDF d'une page, un Word ressort en <b>.docx</b>. Seul le texte collé passe par un rendu texte.</div></details>
     <details><summary>Et les documents scannés&nbsp;?</summary><div class="a">Ils fonctionnent&nbsp;: la reconnaissance de texte (OCR) tourne localement et donne la position de chaque mot, ce qui permet d'effacer réellement les pixels concernés sur l'image. Elle lit le <b>français</b> par défaut ; pour un document en <b>néerlandais</b>, choisissez la langue dans le bandeau du document (le français et le néerlandais sont les seules langues reconnues). <b>Avec une réserve importante</b>&nbsp;: un mot mal reconnu n'est pas détecté, donc pas masqué — et comme la page est une image, la vérification automatique ne peut rien confirmer. Sur un scan ou une image, <b>parcourez les pages une à une</b> avant d'utiliser le document.</div></details>
@@ -1027,6 +1029,35 @@
 <script src="js/anon-docx.js"></script>
 <script src="js/apercu-docx.js"></script>
 <script>
+/* ===========================================================
+   Compteur d'utilisation anonyme (seule sortie réseau vers le site : /api/m).
+   Il n'envoie QUE : le type d'événement, le format du document (pdf, scan,
+   docx, image, texte), télécharger ou copier, et pour une visite le paramètre
+   ?src= et l'hôte du site d'origine. Jamais de nom de fichier, de texte, de
+   valeur détectée, de nombre de détections ni de profil métier.
+   Sans effet en local, et sans jamais bloquer ni afficher d'erreur. */
+function mesurer(evenement, format, source){
+  try{
+    if(location.hostname==='localhost' || location.hostname==='127.0.0.1') return;
+    const corps={ e:evenement };
+    if(format) corps.f=format;
+    if(source && source.src) corps.src=source.src;
+    if(source && source.ref) corps.ref=source.ref;
+    navigator.sendBeacon('/api/m', JSON.stringify(corps));
+  }catch(_){ /* la mesure ne doit jamais gêner l'outil */ }
+}
+(function(){
+  let src='', ref='';
+  try{
+    const s=(new URLSearchParams(location.search).get('src')||'').toLowerCase();
+    if(/^[a-z0-9][a-z0-9-]{0,31}$/.test(s)) src=s;
+  }catch(_){}
+  try{
+    if(document.referrer){ const h=new URL(document.referrer).hostname; if(h!==location.hostname) ref=h; }
+  }catch(_){}
+  mesurer('visite', '', { src, ref });
+})();
+
 /* ===========================================================
    Lecture de PDF — 100% local via MuPDF (WebAssembly), dans un
    Web Worker. Le fichier n'est jamais envoyé : il est lu en mémoire.
@@ -1867,7 +1898,7 @@ async function chargerDocument(file, preparer, relecture){
       nomDocument=file.name; Visu.ouvrirPdf(idxOcr, file.name);
       dernierScan={ file, preparer };
       majLangueOcr(idxOcr);
-      if(!relecture) declarerDocument();
+      if(!relecture){ declarerDocument(); mesurer('document', image ? 'image' : 'scan'); }
       resetBuild(); run(out);
       setStatus('');
       return;
@@ -1879,7 +1910,7 @@ async function chargerDocument(file, preparer, relecture){
     document.getElementById('input').value=out;
     nomDocument=file.name; Visu.ouvrirPdf(idx, file.name);
     dernierScan=null; majLangueOcr(null);
-    declarerDocument();
+    declarerDocument(); mesurer('document', 'pdf');
     resetBuild(); run(out);
     setStatus('');            // le bandeau du document porte déjà l'information
   }catch(e){
@@ -2089,7 +2120,7 @@ async function readWord(file){
   document.getElementById('input').value=index.texte;
   nomDocument=file.name; Visu.ouvrirPdf(index, file.name);
   dernierScan=null; majLangueOcr(null);
-  declarerDocument();
+  declarerDocument(); mesurer('document', 'docx');
   resetBuild(); run(index.texte);
   setStatus('');
 }
@@ -2105,7 +2136,7 @@ async function readDocx(file, note){
     if(out.length<2){ setStatus('Aucun texte trouvé dans ce document Word.','err'); return; }
     document.getElementById('input').value=out;
     dernierScan=null; majLangueOcr(null);
-    declarerDocument();
+    declarerDocument(); mesurer('document', 'docx');
     setStatus((note?note+' ':'')+'Word lu — '+out.length+' caractères extraits. Analyse en cours…', note?'work':'ok');
     resetBuild(); run(out);
   }catch(e){ setStatus('Erreur de lecture Word : '+(e.message||e),'err'); }
@@ -2927,16 +2958,21 @@ document.getElementById('voirTexte').addEventListener('click', ()=>{
 });
 
 /* ---------- actions ---------- */
+let exempleEnCours=false;
 function analyze(){
   const t=document.getElementById('input').value;
   // texte collé (ou exemple) différent du précédent : un document de plus pour la table partagée
-  if(!pdfIndex && t.trim() && t!==lastText) declarerDocument();
+  if(!pdfIndex && t.trim() && t!==lastText){
+    declarerDocument();
+    if(!exempleEnCours) mesurer('document', 'texte');   // l'exemple intégré n'est pas un usage réel
+  }
   resetBuild(); run(t);
 }
 document.getElementById('analyze').addEventListener('click',analyze);
 document.getElementById('sample').addEventListener('click',()=>{
   oublierIndex();
-  document.getElementById('input').value=SAMPLE; resetBuild(); analyze();
+  document.getElementById('input').value=SAMPLE; resetBuild();
+  exempleEnCours=true; try{ analyze(); } finally{ exempleEnCours=false; }
 });
 document.getElementById('clear').addEventListener('click',()=>{
   const dossier=tablePartagee() || tableNbDocs>1;
@@ -3008,9 +3044,10 @@ function majConsigne(){
   document.getElementById('copyConsigne').title=c;
 }
 /* Retour de copie : « Copié », puis le libellé d'origine (même sur double clic). */
-function copier(bouton, texte){
+function copier(bouton, texte, evenementFormat){
   if(!bouton.dataset.libelle) bouton.dataset.libelle=bouton.textContent;
   return navigator.clipboard.writeText(texte).then(()=>{
+    if(evenementFormat) mesurer('resultat', evenementFormat);
     bouton.textContent='Copié';
     clearTimeout(bouton._minuterie);
     bouton._minuterie=setTimeout(()=>{ bouton.textContent=bouton.dataset.libelle; }, 1400);
@@ -3018,7 +3055,7 @@ function copier(bouton, texte){
 }
 document.getElementById('copy').addEventListener('click',()=>{
   if(!lastAnon){alert('Analysez d\'abord un texte.');return;}
-  copier(document.getElementById('copy'), texteACopier());
+  copier(document.getElementById('copy'), texteACopier(), 'copie');
 });
 document.getElementById('copyConsigne').addEventListener('click',()=>{
   copier(document.getElementById('copyConsigne'), consigneActuelle());
@@ -3068,6 +3105,7 @@ document.getElementById('download').addEventListener('click',()=>{
   if(!lastAnon){alert('Analysez d\'abord un texte.');return;}
   const blob=new Blob([texteACopier()],{type:'text/plain;charset=utf-8'});
   const a=document.createElement('a'); a.href=URL.createObjectURL(blob); a.download=nomDeSortie('txt'); a.click();
+  mesurer('resultat', 'telechargement');
 });
 
 /* ---------- export PDF (100% local, via jsPDF) ----------
@@ -3121,6 +3159,7 @@ async function telechargerFidele(){   // PDF ou Word : le moteur dit quoi livrer
     a.href=URL.createObjectURL(new Blob([octets],{type:m.mime}));
     a.download=nomDeSortie();
     a.click();
+    mesurer('resultat', 'telechargement');
     setTimeout(()=>URL.revokeObjectURL(a.href), 30000);
   }catch(e){
     alert('Erreur pendant la préparation du fichier : '+(e.message||e));
@@ -3165,6 +3204,7 @@ function rendreTxtEnPdf(){
   });
   footer();
   doc.save(nomDeSortie('pdf'));
+  mesurer('resultat', 'telechargement');
 }
 
 /* ---------- export Word (.docx, 100% local via docx) ----------
@@ -3191,6 +3231,7 @@ document.getElementById('downloadDocx').addEventListener('click', async ()=>{
   const docu=new Document({ sections:[{ children: paras }] });
   const blob=await Packer.toBlob(docu);
   const a=document.createElement('a'); a.href=URL.createObjectURL(blob); a.download=nomDeSortie('docx'); a.click();
+  mesurer('resultat', 'telechargement');
 });
 
 /* ---------- ré-identification (réinjecter les vraies données) ---------- */

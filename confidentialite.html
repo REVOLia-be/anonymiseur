@@ -182,12 +182,14 @@
 </header>
 <main class="page-texte" id="contenu">
   <h1>Politique de confidentialité</h1>
-  <p class="sub">Anonymiseur REVOLia · dernière mise à jour : 16 novembre 2026</p>
+  <p class="sub">Anonymiseur REVOLia · dernière mise à jour : 7 décembre 2026</p>
 
   <div class="encadre">
     <b>L'essentiel :</b> l'Anonymiseur REVOLia fonctionne dans votre navigateur. Les documents que vous y déposez ou
     collez <b>ne sont pas envoyés</b> à REVOLia, à l'hébergeur ou à un tiers — le contenu de vos documents est traité
     <b>localement sur votre appareil</b>.<br><br>
+    REVOLia compte seulement, de façon <b>anonyme</b>, combien de fois l'outil est utilisé (voir la section&nbsp;4) :
+    jamais le contenu, jamais un nom de fichier, jamais un identifiant.<br><br>
     Lors de l'accès au site, des <b>données techniques de connexion</b> peuvent toutefois être traitées par les
     prestataires techniques du site, notamment pour fournir le service, assurer sa sécurité et prévenir les abus.
   </div>
@@ -224,11 +226,41 @@
   </ul>
   <p>La base juridique est l'<b>intérêt légitime</b> de REVOLia à fournir un site sécurisé et fonctionnel.</p>
 
-  <h2>4. Absence de suivi marketing</h2>
-  <p>Aucun compte n'est requis. REVOLia n'utilise pas de cookie de suivi, de traceur marketing ni de statistique portant
-  sur le contenu des documents. Aucune analyse du contenu de vos documents n'est réalisée par REVOLia.</p>
+  <h2 id="mesure">4. Mesure d'utilisation anonyme</h2>
+  <p>Pour savoir si l'outil sert et pour l'améliorer, REVOLia tient un <b>compteur d'utilisation anonyme</b>. Votre
+  navigateur envoie au site (<code>anonymiseur.revolia.be</code>, rien à un tiers) un tout petit message à chaque
+  événement compté.</p>
+  <p><b>Ce qui est compté&nbsp;:</b></p>
+  <ul>
+    <li>l'ouverture de la page&nbsp;;</li>
+    <li>le <b>type</b> de document traité&nbsp;: PDF, document scanné, Word, image ou texte collé&nbsp;;</li>
+    <li>un téléchargement ou une copie du résultat&nbsp;;</li>
+    <li>la <b>provenance</b> de la visite&nbsp;: le paramètre du lien d'arrivée (par exemple <code>?src=newsletter</code>)
+    ou, à défaut, le nom du site d'où vous venez (le nom de domaine seulement, sans l'adresse complète de la page)&nbsp;;
+    sinon «&nbsp;accès direct&nbsp;».</li>
+  </ul>
+  <p><b>Ce qui n'est jamais compté ni transmis&nbsp;:</b></p>
+  <ul>
+    <li>le contenu de vos documents ou de vos textes&nbsp;;</li>
+    <li>les noms de fichiers&nbsp;;</li>
+    <li>les valeurs détectées, leur nombre ou leur type&nbsp;; votre profil métier&nbsp;;</li>
+    <li>votre adresse IP&nbsp;: elle n'est pas conservée par ce compteur&nbsp;;</li>
+    <li>un cookie, un identifiant ou une empreinte de votre navigateur&nbsp;: rien n'est stocké dans votre navigateur.</li>
+  </ul>
+  <p>Seuls des <b>totaux par jour</b> sont enregistrés (par exemple «&nbsp;12 documents Word le 7 décembre&nbsp;»). Ils
+  ne permettent d'identifier personne, ni de reconnaître un visiteur d'un jour à l'autre. Ils sont conservés tant
+  qu'ils servent à suivre l'usage de l'outil.</p>
+  <p>La base juridique est l'<b>intérêt légitime</b> de REVOLia à connaître l'usage de l'outil pour l'améliorer
+  (article&nbsp;6.1.f du RGPD). Le service est hébergé chez <b>Cloudflare</b> (Pages et base de données D1). Vous pouvez
+  vous y opposer en écrivant à <a href="mailto:info@revolia.be">info@revolia.be</a> ou en bloquant les requêtes vers
+  <code>/api/m</code> dans votre navigateur&nbsp;; l'outil fonctionne de la même façon.</p>
 
-  <h2>5. Ressources chargées par l'outil</h2>
+  <h2>5. Absence de suivi marketing</h2>
+  <p>Aucun compte n'est requis. REVOLia n'utilise ni cookie, ni traceur marketing, ni outil de mesure d'audience tiers, ni
+  profilage. La seule mesure est le compteur anonyme décrit à la section&nbsp;4, qui ne porte jamais sur le contenu des
+  documents. Aucune analyse du contenu de vos documents n'est réalisée par REVOLia.</p>
+
+  <h2>6. Ressources chargées par l'outil</h2>
   <p>Les composants de l'outil — interface, bibliothèques, moteur OCR et polices — sont servis depuis <b>ce site</b>.
   Le modèle d'intelligence artificielle, plus volumineux, est servi depuis un <b>stockage Cloudflare contrôlé par
   REVOLia</b>. Le chargement de ces ressources implique des requêtes réseau techniques, mais <b>le contenu de vos
@@ -239,7 +271,7 @@
   connexion</b> vers un autre site que celui-ci et le stockage du modèle d'intelligence artificielle : même si un
   composant de l'outil tentait d'envoyer un document ailleurs, votre navigateur l'en empêcherait.</p>
 
-  <h2>6. Fichier de correspondances</h2>
+  <h2>7. Fichier de correspondances</h2>
   <div class="avertissement-table">
     <svg class="ico" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M10.3 4.1L2.6 17.5A2 2 0 0 0 4.3 20.5h15.4a2 2 0 0 0 1.7-3L13.7 4.1a2 2 0 0 0-3.4 0z"/><path d="M12 9.5v4M12 17h.01"/></svg>
     <div>La fonction de ré-identification permet d'exporter un fichier <code>.json</code> reliant chaque jeton (par exemple
@@ -248,7 +280,7 @@
     responsable de sa conservation, de sa protection et de sa suppression lorsque vous n'en avez plus besoin.</div>
   </div>
 
-  <h2>7. Limites de l'anonymisation</h2>
+  <h2>8. Limites de l'anonymisation</h2>
   <p>L'outil est une <b>aide</b> à l'anonymisation, <b>pas une garantie</b>. Aucune détection automatique n'est exhaustive.</p>
   <p>La pseudonymisation — notamment le remplacement d'identifiants par des jetons — n'est <b>pas nécessairement une
   anonymisation au sens du RGPD</b>. Les données pseudonymisées restent des données personnelles lorsqu'une
@@ -256,7 +288,7 @@
   <p>Les <b>identifiants indirects</b> et les risques de recoupement contextuel ne sont pas détectés automatiquement.
   Vous devez <b>relire le résultat</b> avant de l'utiliser dans une IA, de le partager ou de le diffuser.</p>
 
-  <h2>8. Hébergement et prestataires</h2>
+  <h2>9. Hébergement et prestataires</h2>
   <p>Le site est un site statique hébergé sur <b>Cloudflare Pages</b>. Le nom de domaine
   <code>anonymiseur.revolia.be</code> est géré via <b>one.com</b>.</p>
   <p>Cloudflare et one.com peuvent traiter des données techniques de connexion dans le cadre de leurs services
@@ -265,7 +297,7 @@
   <p>Lorsque des données sont traitées en dehors de l'Espace économique européen, REVOLia s'appuie sur les garanties
   contractuelles et organisationnelles mises en place par les prestataires concernés.</p>
 
-  <h2>9. Formulaire «&nbsp;Le même outil pour mon entreprise&nbsp;» (facultatif)</h2>
+  <h2>10. Formulaire «&nbsp;Le même outil pour mon entreprise&nbsp;» (facultatif)</h2>
   <p>Le site propose un lien vers un formulaire «&nbsp;Le même outil pour mon entreprise&nbsp;», par lequel vous pouvez
   faire une demande d'atelier de formation pour construire ce type d'outil. Ce formulaire est une page distincte,
   hébergée par <b>Tally</b>&nbsp;: il s'ouvre dans un nouvel onglet, et rien de l'outil ni de vos documents ne lui est
@@ -279,26 +311,29 @@
   (article&nbsp;6.1.b du RGPD). Ces informations sont conservées <b>au plus trois ans après le dernier contact</b>
   avec vous, puis supprimées.</p>
 
-  <h2>10. Durée de conservation</h2>
+  <h2>11. Durée de conservation</h2>
   <p>REVOLia ne conserve pas le contenu des documents traités dans l'outil.</p>
   <p>Les informations envoyées par le formulaire de demande d'atelier sont conservées au plus trois ans après le
-  dernier contact (voir la section&nbsp;9).</p>
+  dernier contact (voir la section&nbsp;10).</p>
+  <p>Les totaux du compteur anonyme (section&nbsp;4) sont conservés tant qu'ils servent à suivre l'usage de l'outil&nbsp;;
+  ils ne contiennent aucune donnée personnelle.</p>
   <p>Les éventuelles données techniques de connexion sont conservées par les prestataires techniques pour les durées
   nécessaires à la sécurité, au fonctionnement du service et au respect de leurs obligations. Ces durées peuvent
   dépendre des paramètres et politiques propres aux prestataires.</p>
 
-  <h2>11. Vos droits</h2>
-  <p>Pour les données personnelles éventuellement traitées lors de la consultation du site ou envoyées par le formulaire de demande d'atelier, vous disposez, dans les
+  <h2>12. Vos droits</h2>
+  <p>Le compteur anonyme (section&nbsp;4) ne contient aucune donnée personnelle&nbsp;; vous pouvez néanmoins vous y opposer (voir la section&nbsp;4).
+  Pour les données personnelles éventuellement traitées lors de la consultation du site ou envoyées par le formulaire de demande d'atelier, vous disposez, dans les
   conditions prévues par le RGPD, des droits d'<b>accès</b>, de <b>rectification</b>, d'<b>effacement</b>, de
   <b>limitation</b>, d'<b>opposition</b> et, lorsque applicable, de <b>portabilité</b>.</p>
   <p>Vous pouvez exercer ces droits en écrivant à <a href="mailto:info@revolia.be">info@revolia.be</a>.</p>
   <p>Vous pouvez également introduire une réclamation auprès de l'Autorité de protection des données belge :
   <a href="https://www.autoriteprotectiondonnees.be" rel="noopener">autoriteprotectiondonnees.be</a>.</p>
 
-  <h2>12. Contact</h2>
+  <h2>13. Contact</h2>
   <p>Pour toute question relative à cette politique : <a href="mailto:info@revolia.be">info@revolia.be</a>.</p>
 
-  <h2>13. Évolution</h2>
+  <h2>14. Évolution</h2>
   <p>Cette politique peut être mise à jour. La date indiquée en tête de page correspond à la dernière version.</p>
 </main>
 <footer class="pied">
