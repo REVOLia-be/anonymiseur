@@ -60,7 +60,7 @@ cd tests
 node regles.mjs                                   # règles : couverture du corpus, faux positifs, ~440 contrôles
 node fabrique-docx.mjs                            # régénère fiche-word.docx (fictif)
 node chaine-docx.mjs fiche-word.docx pseudo       # Word : ~50 assertions (aussi : redact, contrat-synthetique.docx)
-node chaine.mjs fiche-reelle.pdf pseudo           # PDF : positions, caviardage, vérification (aussi : redact)
+node chaine.mjs fiche-fictive.pdf pseudo           # PDF : positions, caviardage, vérification (aussi : redact)
 node apercu-docx.cjs http://127.0.0.1:4599        # aperçu Word, avec Playwright, site servi en local
 node compteur.mjs                                 # compteur anonyme : liste blanche, origines, auth des stats, aucune IP (fausse D1)
 ```

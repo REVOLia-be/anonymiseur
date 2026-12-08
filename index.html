@@ -2633,7 +2633,7 @@ function motsDuNomDeFichier(nom){
   const morceaux=base.split(/([^\p{L}\p{N}]+)/u);
   // Un mot n'est proposé que s'il a une chance d'être parlant : soit il
   // apparaît dans le document, soit il porte une majuscule (nom propre,
-  // raison sociale). Sans ce filtre, « fiche-reelle.pdf » proposait « reelle ».
+  // raison sociale). Sans ce filtre, « fiche-reelle.pdf » (ancien nom du document de test) proposait « reelle ».
   const dansTexte=(m)=> !!lastText && lastText.toLowerCase().includes(m.toLowerCase());
   const retenu=(m)=> m && m.length>=3 && !/^\d+$/.test(m) && !MOTS_GENERIQUES.has(m.toLowerCase())
                      && (dansTexte(m) || /^\p{Lu}/u.test(m));

@@ -7,8 +7,8 @@ celui du site (`vendor/mupdf/`) : **aucun `npm install` n'est nécessaire**.
 
 ```bash
 cd tests
-node chaine.mjs fiche-reelle.pdf pseudo     # document bien construit
-node chaine.mjs fiche-reelle.pdf redact
+node chaine.mjs fiche-fictive.pdf pseudo     # document bien construit
+node chaine.mjs fiche-fictive.pdf redact
 node chaine.mjs /chemin/vers/un.pdf pseudo  # un de vos documents
 ```
 
@@ -82,7 +82,7 @@ vérification du PDF** avec `anon-pdf.js` (`SANS_LIBREOFFICE=1` pour l'ignorer).
 La sortie est écrite à côté du fichier d'entrée, ou dans le dossier temporaire
 si celui-ci est dans le dépôt. Code de sortie 1 en cas de fuite ou d'échec.
 
-`fiche.html` sert à régénérer `fiche-reelle.pdf` (impression via un navigateur) :
+`fiche.html` sert à régénérer `fiche-fictive.pdf` (impression via un navigateur) :
 une fiche de paie réaliste, avec polices embarquées, accents, tableau bordé,
 aplats et logo.
 
@@ -593,7 +593,7 @@ occurrences recopie la catégorie : la même date ailleurs suit.
 
 ### R14. Le libellé d'un formulaire est sur sa ligne, la valeur dessous
 
-Sur `fiche-reelle.pdf`, le texte extrait donne `Date de naissance\n03/07/1989` :
+Sur `fiche-fictive.pdf`, le texte extrait donne `Date de naissance\n03/07/1989` :
 le contexte « date de naissance » ne franchissait pas le saut de ligne, et la
 date de naissance restait **en clair** avec les nouveaux défauts (constaté dans
 le navigateur, pas par le corpus, où libellé et valeur partagent la ligne). Un

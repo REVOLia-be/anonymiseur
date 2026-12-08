@@ -332,7 +332,7 @@ entiers("E-mail écrit « (at) »", "EMAIL", ["thomas.mathieu (at) exemple.org",
     (v) => `Jan Vermeulen, geboren te Brugge op ${v}.`,
     (v) => `Geboren: ${v}`,
     (v) => `Geboortedatum: ${v}`,
-    // formulaire : libellé sur sa ligne, valeur dessous (texte extrait de fiche-reelle.pdf)
+    // formulaire : libellé sur sa ligne, valeur dessous (texte extrait de fiche-fictive.pdf)
     (v) => `Adresse du domicile\n27 avenue Louise, 1050 Ixelles\nDate de naissance\n${v}\nCourriel`,
     (v) => `Naissance\n${v}`,
     (v) => `Geboortedatum\n${v}`,

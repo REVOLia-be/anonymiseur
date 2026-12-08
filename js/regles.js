@@ -184,7 +184,7 @@
        NL : « geboren op », « geboren te Brugge op », « geboren: »,
             « geboortedatum: »
      Un formulaire met volontiers le libellé sur sa ligne et la valeur sur la
-     suivante (« Date de naissance\n03/07/1989 », mesuré sur fiche-reelle.pdf) :
+     suivante (« Date de naissance\n03/07/1989 », mesuré sur fiche-fictive.pdf) :
      UN saut de ligne est admis juste avant la date. Sinon la portée est courte
      et ne franchit ni un saut de ligne ni un chiffre :
      « Lieu de naissance : Gand. Engagé le 01/03/2025 » ne doit pas faire de la
