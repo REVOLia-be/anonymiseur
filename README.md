@@ -73,7 +73,7 @@ ce qu'un fichier ouvert en `file://` ne permet pas.
 ## 🧪 Tests
 
 ```bash
-cd tests && node chaine.mjs fiche-reelle.pdf pseudo
+cd tests && node chaine.mjs fiche-fictive.pdf pseudo
 cd tests && node regles.mjs                      # règles : couverture, faux positifs, cas unitaires
 cd tests && node compteur.mjs                    # compteur anonyme : liste blanche, origines, stats (fausse base D1)
 ```
